@@ -91,6 +91,8 @@
   @media (max-width:819px){.dr{text-align:center}.dr h2{text-align:center}}
   @keyframes flutuar{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
   @media (prefers-reduced-motion:reduce){.btn,.cta,.loop-trilho{animation:none}}
+  /* Teste A/B de checkout: lado Zuptos é só Pix, então some tudo que fala de cartão */
+  body.zuptos .so-cartao, body:not(.zuptos) .so-pix{display:none!important}
   .pagamentos{display:flex;justify-content:center;gap:8px;margin-top:16px;flex-wrap:wrap}
   .pagamentos span{border:1px solid #e4e6eb;border-radius:8px;padding:4px 10px;font-size:13px;color:#4a4a50}
   .seguro{font-size:13px;color:#65676b;margin-top:12px}
@@ -365,10 +367,10 @@
     <p class="de" id="oferta-de">Consulta na clínica: <s>mais de R$ 500</s></p>
     <p class="preco"><small>R$</small><span id="oferta-valor">47</span></p>
     <p class="preco-sub">à vista · pagamento único, sem mensalidade</p>
-    <span class="preco-dia" id="oferta-parcela">ou 9x de R$ 6 no cartão</span>
+    <span class="preco-dia so-cartao" id="oferta-parcela">ou 9x de R$ 6 no cartão</span><span class="preco-dia so-pix">à vista no Pix · acesso na hora</span>
     <a class="btn" id="btn-comprar" href="#">COMPRAR AGORA</a>
-    <div class="pagamentos"><span>Pix</span><span>Cartão</span></div>
-    <p class="seguro">🔒 Compra segura · Acesso imediato no e-mail e no WhatsApp · Na fatura aparece só "pn"</p>
+    <div class="pagamentos"><span>Pix</span><span class="so-cartao">Cartão</span></div>
+    <p class="seguro">🔒 Compra segura · Acesso imediato no e-mail e no WhatsApp<span class="so-cartao"> · Na fatura aparece só "pn"</span></p>
   </div>
 </section>
 
@@ -387,7 +389,7 @@
   <div class="faq">
     <details><summary>Como eu recebo o Potência Natural?</summary><p>Assim que o pagamento cai, o acesso chega no seu e-mail e no seu WhatsApp. Abre no celular e já está tudo lá.</p></details>
     <details><summary>É assinatura? Vou ser cobrado todo mês?</summary><p>Não. É pagamento único.</p></details>
-    <details><summary>Alguém vai ficar sabendo?</summary><p>Não. Na fatura aparece só "pn".</p></details>
+    <details><summary>Alguém vai ficar sabendo?</summary><p>Não. <span class="so-cartao">Na fatura aparece só "pn".</span><span class="so-pix">O pagamento é no Pix, direto do seu celular, e o acesso chega no seu e-mail e no seu WhatsApp.</span></p></details>
     <details><summary>Vou ter que fazer dieta ou passar fome?</summary><p>Não. São 2 bebidas por dia, e o cardápio é de comida brasileira, barata e de verdade.</p></details>
     <details><summary>Quanto tempo leva por dia?</summary><p>Uns 2 minutos de manhã para o Super Shot e 2 minutos à noite para o Tônico.</p></details>
     <details><summary>Os ingredientes são caros ou difíceis de achar?</summary><p>Não. Tudo se compra em qualquer mercado<span class="so-v1">, e a Lista de Mercado dos 30 dias já vem pronta</span>.</p></details>
@@ -556,13 +558,27 @@ function montarComentarios(){
 }
 
 const btnComprar=document.getElementById('btn-comprar');
-btnComprar.href=CHECKOUT_URL+location.search; // repassa as UTMs do anúncio pro checkout
+// Teste A/B de checkout: metade vai pra Lastlink (Pix e cartão), metade pra Zuptos (só Pix).
+// Cada pessoa fica sempre no mesmo lado. ?checkout=zuptos ou ?checkout=lastlink força o lado (pra testar).
+const CHECKOUTS = {
+  lastlink: {c47: CHECKOUT_URL, c27: CHECKOUT_27},
+  zuptos:   {c47: 'https://app.zuptos.com.br/checkout/0f47addc99d48bc5', c27: 'https://app.zuptos.com.br/checkout/bf6c0a1ce34f5105'},
+};
+const qs=new URLSearchParams(location.search);
+let lado=qs.get('checkout');
+let utms=location.search; // repassa as UTMs do anúncio pro checkout
+if(qs.has('checkout')){ qs.delete('checkout'); utms=qs.toString()?'?'+qs.toString():''; }
+if(!CHECKOUTS[lado]){ try{ lado=localStorage.getItem('pn_ck'); }catch(e){} }
+if(!CHECKOUTS[lado]) lado=Math.random()<0.5?'lastlink':'zuptos';
+try{ localStorage.setItem('pn_ck',lado); }catch(e){}
+document.body.classList.toggle('zuptos',lado==='zuptos');
+btnComprar.href=CHECKOUTS[lado].c47+utms;
 // Downsell: a página continua igual, só o valor e o link do botão mudam pra R$ 27.
 function mostrarDownsell(){
   document.getElementById('oferta-valor').textContent='27';
   document.getElementById('oferta-de').innerHTML='De <s>R$ 47</s> por apenas';
   document.getElementById('oferta-parcela').textContent='ou 5x de R$ 6,06 no cartão';
-  btnComprar.href=CHECKOUT_27+location.search;
+  btnComprar.href=CHECKOUTS[lado].c27+utms;
   try{ localStorage.setItem('pn_down','1'); }catch(e){}
 }
 
