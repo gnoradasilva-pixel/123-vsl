@@ -364,7 +364,7 @@
       <li><span><b>+ 4 presentes</b> liberados na mesma hora</span></li>
     </ul>
     <p class="de" id="oferta-de">Consulta na clínica: <s>mais de R$ 500</s></p>
-    <p class="preco"><small>R$</small><span id="oferta-valor">47</span></p>
+    <p class="preco"><small>R$</small><span id="oferta-valor">37</span></p>
     <p class="preco-sub">à vista · pagamento único, sem mensalidade</p>
     <span class="preco-dia so-cartao" id="oferta-parcela">ou 9x de R$ 6 no cartão</span><span class="preco-dia so-pix">à vista no Pix · acesso na hora</span>
     <a class="btn" id="btn-comprar" href="#">COMPRAR AGORA</a>
@@ -446,7 +446,7 @@ const COMENTARIOS_V2 = [
   [712,'Gilson D.','Aceita pix?'],[722,'Jorge A.','Onde fica o botão?'],
   [732,'Osvaldo P.','Gasto mais que isso com comprimido no mês'],[748,'Fernando G.','Ninguém vai saber, ótimo'],
   [758,'Cláudio T.','Vou entrar agora'],[764,'Nelson I.','Pagamento seguro, ótimo'],
-  [775,'Mauro B.','Na fatura aparece só PN, perfeito'],[782,'Edson P.','Vou clicar antes que ele tire os presentes'],
+  [775,'Mauro B.','No pix é mais prático pra mim, perfeito'],[782,'Edson P.','Vou clicar antes que ele tire os presentes'],
   [792,'Marcos V.','Já garanti o meu'],[800,'Antônio M.','Ereção de manhã é o primeiro sinal mesmo'],
   [815,'Ricardo F.','Tirou o presente 4, ainda bem que já entrei'],[832,'Jorge A.','Tenho 52 também, era minha dúvida'],
   [845,'Osvaldo P.','Depois dos 50 funciona melhor, gostei de saber'],[862,'Valdir S.','Eu tomo remédio de pressão, era minha dúvida também'],
@@ -456,17 +456,15 @@ const COMENTARIOS_V2 = [
   [1015,'Rubens T.','Versão essencial já serve pra começar'],[1023,'Mauro B.','{D} reais é menos que um lanche mesmo'],
   [1031,'Reinaldo E.','E ainda com a garantia, aí não tem desculpa'],
 ];
-const CHECKOUT_URL = 'https://lastlink.com/p/C3AF69C2C/checkout-payment/';  // checkout de R$ 47
-const CHECKOUT_27  = 'https://lastlink.com/p/CFC80E3E3/checkout-payment/';  // checkout de R$ 27 (downsell)
 
 // Teste A/B da VTurb: cada vídeo tem seu pitch e seu downsell (em segundos).
 // O player sorteado vira <vturb-smartplayer id="vid-ID_DO_VIDEO">.
 const VARIANTES = {
   // Teste A/B de preço (VTurb "preço 37 e 27"): pitch 11:08, downsell 16:49
-  '6b233f442d8f6cd01c3bb698': {v2:true, pitch:668, down:1009, preco:'37', parcela:'ou 7x de R$ 6,16 no cartão', c:'https://lastlink.com/p/CC9C2639C/checkout-payment/',
-                               dpreco:'19', dparcela:'ou 3x de R$ 6,85 no cartão', dc:'https://lastlink.com/p/CB5D55DE9/checkout-payment/'}, // VSL_PN_37
-  '6b23407ebcdb38db0d629257': {v2:true, pitch:668, down:1009, preco:'27', parcela:'ou 5x de R$ 6,06 no cartão', c:'https://lastlink.com/p/CE3855C96/checkout-payment/',
-                               dpreco:'17', dparcela:'ou 3x de R$ 6,12 no cartão', dc:'https://lastlink.com/p/CEDF2CB98/checkout-payment/'}, // VSL_PN_27
+  '6b233f442d8f6cd01c3bb698': {v2:true, pitch:668, down:1009, preco:'37', parcela:'ou 7x de R$ 6,16 no cartão', c:'https://app.zuptos.com.br/checkout/0f47addc99d48bc5',
+                               dpreco:'19', dparcela:'ou 3x de R$ 6,85 no cartão', dc:'https://app.zuptos.com.br/checkout/2faa2e68ec4029f5'}, // VSL_PN_37
+  '6b23407ebcdb38db0d629257': {v2:true, pitch:668, down:1009, preco:'27', parcela:'ou 5x de R$ 6,06 no cartão', c:'https://app.zuptos.com.br/checkout/bf6c0a1ce34f5105',
+                               dpreco:'17', dparcela:'ou 3x de R$ 6,12 no cartão', dc:'https://app.zuptos.com.br/checkout/05bb9a83ddfad47e'}, // VSL_PN_27
   '6b1fe65ed3bd028d42362ecd': {pitch:360, down:718}, // VSL 1.0: pitch 6:00, downsell 11:58
 };
 function variante(){
@@ -561,10 +559,11 @@ function montarComentarios(){
 }
 
 const btnComprar=document.getElementById('btn-comprar');
-// Preço e checkout seguem o vídeo sorteado pela VTurb (só Lastlink). As UTMs do anúncio vão junto.
+// Preço e checkout seguem o vídeo sorteado pela VTurb. Checkout: Zuptos, só Pix (some tudo que fala de cartão). As UTMs do anúncio vão junto.
+document.body.classList.add('zuptos');
 const utms=location.search;
 let precoAplicado=null, downAplicado=false;
-btnComprar.href=CHECKOUT_URL+utms; // reserva: só vale se o player não carregar
+btnComprar.href='https://app.zuptos.com.br/checkout/0f47addc99d48bc5'+utms; // reserva (R$ 37): só vale se o player não carregar
 function aplicarPreco(vr){
   if(!vr || !vr.preco || precoAplicado===vr) return;
   precoAplicado=vr;
