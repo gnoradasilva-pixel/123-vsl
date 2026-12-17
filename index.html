@@ -212,9 +212,8 @@
 </style>
 <!-- VTurb: carrega o player mais rápido -->
 <script>!function(i,n){i._plt=i._plt||(n&&n.timeOrigin?n.timeOrigin+n.now():Date.now())}(window,performance);</script>
-<link rel="preload" href="https://scripts.converteai.net/f16b7d06-0b5d-4985-887f-44f05418f281/players/6b228ddaf120c24c2038a391/v4/player.js" as="script">
+<link rel="preload" href="https://scripts.converteai.net/f16b7d06-0b5d-4985-887f-44f05418f281/ab-test/6b2364cc0a7e1f04c35d6e9f/player.js" as="script">
 <link rel="preload" href="https://scripts.converteai.net/lib/js/smartplayer-wc/v4/smartplayer.js" as="script">
-<link rel="preload" href="https://cdn.converteai.net/f16b7d06-0b5d-4985-887f-44f05418f281/6b228d6c165fc12ef715a4f1/main.m3u8" as="fetch">
 <link rel="dns-prefetch" href="https://cdn.converteai.net">
 <link rel="dns-prefetch" href="https://scripts.converteai.net">
 <link rel="dns-prefetch" href="https://images.converteai.net">
@@ -247,7 +246,7 @@
   <section class="topo">
 
     <div class="player" id="player">
-      <vturb-smartplayer id="vid-6b228ddaf120c24c2038a391" style="display: block; margin: 0 auto; width: 100%; max-width: 400px;"><div class="vturb-player-placeholder" style="position: relative; width: 100%; padding: 177.77777777777777% 0 0; z-index: 0; background-color: black;"></div></vturb-smartplayer> <script type="text/javascript"> var s=document.createElement("script"); s.src="https://scripts.converteai.net/f16b7d06-0b5d-4985-887f-44f05418f281/players/6b228ddaf120c24c2038a391/v4/player.js", s.async=!0,document.head.appendChild(s); </script>
+      <vturb-smartplayer id="ab-6b2364cc0a7e1f04c35d6e9f" style="display: block; margin: 0 auto; width: 100%; "></vturb-smartplayer> <script type="text/javascript"> var s=document.createElement("script"); s.src="https://scripts.converteai.net/f16b7d06-0b5d-4985-887f-44f05418f281/ab-test/6b2364cc0a7e1f04c35d6e9f/player.js", s.async=!0,document.head.appendChild(s); </script>
     </div>
     <a class="cta" id="cta" href="#oferta">QUERO O POTÊNCIA NATURAL</a>
   </section>
@@ -442,8 +441,8 @@ const COMENTARIOS_V2 = [
   [584,'Sérgio L.','Botão secreto eu quero kkkk'],[594,'Paulo R.','Suporte no WhatsApp é muito bom'],
   [612,'Marcos V.','90 dias de garantia, não tem risco'],[630,'Jorge A.','Risco é todo dele, justo'],
   [648,'Ricardo F.','Já gastei mais que isso com comprimido'],[660,'Hélio B.','Quero saber o valor'],
-  [675,'Antônio M.','Só 47? Achei que ia ser bem mais'],[684,'Edson P.','Vale muito mais que isso'],
-  [692,'Ricardo F.','47 reais dá pra mim tranquilo'],[700,'Wagner O.','Preço justo demais'],
+  [675,'Antônio M.','Só {P}? Achei que ia ser bem mais'],[684,'Edson P.','Vale muito mais que isso'],
+  [692,'Ricardo F.','{P} reais dá pra mim tranquilo'],[700,'Wagner O.','Preço justo demais'],
   [712,'Gilson D.','Aceita pix?'],[722,'Jorge A.','Onde fica o botão?'],
   [732,'Osvaldo P.','Gasto mais que isso com comprimido no mês'],[748,'Fernando G.','Ninguém vai saber, ótimo'],
   [758,'Cláudio T.','Vou entrar agora'],[764,'Nelson I.','Pagamento seguro, ótimo'],
@@ -454,7 +453,7 @@ const COMENTARIOS_V2 = [
   [872,'Hélio B.','Mostrar pro médico, certo'],[888,'Jair M.','Escondido era o que eu queria saber'],
   [898,'Luiz C.','Ninguém precisa saber mesmo'],[912,'Fernando G.','Minha esposa que me mandou esse vídeo'],
   [925,'Gilson D.','Humor mudou, isso é verdade'],[945,'Wagner O.','Ainda dá tempo de entrar?'],
-  [1015,'Rubens T.','Versão essencial já serve pra começar'],[1023,'Mauro B.','27 reais é menos que um lanche mesmo'],
+  [1015,'Rubens T.','Versão essencial já serve pra começar'],[1023,'Mauro B.','{D} reais é menos que um lanche mesmo'],
   [1031,'Reinaldo E.','E ainda com a garantia, aí não tem desculpa'],
 ];
 const CHECKOUT_URL = 'https://lastlink.com/p/C3AF69C2C/checkout-payment/';  // checkout de R$ 47
@@ -463,7 +462,11 @@ const CHECKOUT_27  = 'https://lastlink.com/p/CFC80E3E3/checkout-payment/';  // c
 // Teste A/B da VTurb: cada vídeo tem seu pitch e seu downsell (em segundos).
 // O player sorteado vira <vturb-smartplayer id="vid-ID_DO_VIDEO">.
 const VARIANTES = {
-  '6b228ddaf120c24c2038a391': {pitch:672, down:1007}, // VSL aromatase v4.1: pitch 11:12, downsell 16:47
+  // Teste A/B de preço (VTurb "preço 37 e 27"): pitch 11:08, downsell 16:49
+  '6b233f442d8f6cd01c3bb698': {v2:true, pitch:668, down:1009, preco:'37', parcela:'ou 7x de R$ 6,16 no cartão', c:'https://lastlink.com/p/CC9C2639C/checkout-payment/',
+                               dpreco:'19', dparcela:'ou 3x de R$ 6,85 no cartão', dc:'https://lastlink.com/p/CB5D55DE9/checkout-payment/'}, // VSL_PN_37
+  '6b23407ebcdb38db0d629257': {v2:true, pitch:668, down:1009, preco:'27', parcela:'ou 5x de R$ 6,06 no cartão', c:'https://lastlink.com/p/CE3855C96/checkout-payment/',
+                               dpreco:'17', dparcela:'ou 3x de R$ 6,12 no cartão', dc:'https://lastlink.com/p/CEDF2CB98/checkout-payment/'}, // VSL_PN_27
   '6b1fe65ed3bd028d42362ecd': {pitch:360, down:718}, // VSL 1.0: pitch 6:00, downsell 11:58
 };
 function variante(){
@@ -549,36 +552,34 @@ const BASE_COMENTARIOS = [
 let COMENTARIOS=null;
 function montarComentarios(){
   const v=variante(); if(!v) return null;
-  const lista = v===VARIANTES['6b228ddaf120c24c2038a391']
-    ? COMENTARIOS_V2.map(([t,n,txt])=>({t,n,txt}))
+  const lista = v.v2
+    ? COMENTARIOS_V2.map(([t,n,txt])=>({t,n,txt:txt.replace('{P}',v.preco).replace('{D}',v.dpreco)}))
     : BASE_COMENTARIOS.map(([s,d,n,txt])=>({t:SECOES_V1[s]+d,n,txt}));
   return lista
-    .filter(c=>!(c.t<v.pitch && /47|27|reais|R\$/.test(c.txt)))
+    .filter(c=>!(c.t<v.pitch && /47|37|27|19|17|reais|R\$/.test(c.txt)))
     .sort((a,b)=>a.t-b.t);
 }
 
 const btnComprar=document.getElementById('btn-comprar');
-// Teste A/B de checkout: metade vai pra Lastlink (Pix e cartão), metade pra Zuptos (só Pix).
-// Cada pessoa fica sempre no mesmo lado. ?checkout=zuptos ou ?checkout=lastlink força o lado (pra testar).
-const CHECKOUTS = {
-  lastlink: {c47: CHECKOUT_URL, c27: CHECKOUT_27},
-  zuptos:   {c47: 'https://app.zuptos.com.br/checkout/0f47addc99d48bc5', c27: 'https://app.zuptos.com.br/checkout/bf6c0a1ce34f5105'},
-};
-const qs=new URLSearchParams(location.search);
-let lado=qs.get('checkout');
-let utms=location.search; // repassa as UTMs do anúncio pro checkout
-if(qs.has('checkout')){ qs.delete('checkout'); utms=qs.toString()?'?'+qs.toString():''; }
-if(!CHECKOUTS[lado]){ try{ lado=localStorage.getItem('pn_ck'); }catch(e){} }
-if(!CHECKOUTS[lado]) lado=Math.random()<0.5?'lastlink':'zuptos';
-try{ localStorage.setItem('pn_ck',lado); }catch(e){}
-document.body.classList.toggle('zuptos',lado==='zuptos');
-btnComprar.href=CHECKOUTS[lado].c47+utms;
-// Downsell: a página continua igual, só o valor e o link do botão mudam pra R$ 27.
+// Preço e checkout seguem o vídeo sorteado pela VTurb (só Lastlink). As UTMs do anúncio vão junto.
+const utms=location.search;
+let precoAplicado=null, downAplicado=false;
+btnComprar.href=CHECKOUT_URL+utms; // reserva: só vale se o player não carregar
+function aplicarPreco(vr){
+  if(!vr || !vr.preco || precoAplicado===vr) return;
+  precoAplicado=vr;
+  document.getElementById('oferta-valor').textContent=vr.preco;
+  document.getElementById('oferta-parcela').textContent=vr.parcela;
+  btnComprar.href=vr.c+utms;
+}
+// Downsell: a página continua igual, só o valor e o link do botão mudam.
 function mostrarDownsell(){
-  document.getElementById('oferta-valor').textContent='27';
-  document.getElementById('oferta-de').innerHTML='De <s>R$ 47</s> por apenas';
-  document.getElementById('oferta-parcela').textContent='ou 5x de R$ 6,06 no cartão';
-  btnComprar.href=CHECKOUTS[lado].c27+utms;
+  const vr=variante(); if(!vr || !vr.preco || downAplicado) return;
+  aplicarPreco(vr); downAplicado=true;
+  document.getElementById('oferta-valor').textContent=vr.dpreco;
+  document.getElementById('oferta-de').innerHTML='De <s>R$ '+vr.preco+'</s> por apenas';
+  document.getElementById('oferta-parcela').textContent=vr.dparcela;
+  btnComprar.href=vr.dc+utms;
   try{ localStorage.setItem('pn_down','1'); }catch(e){}
 }
 
@@ -648,14 +649,15 @@ function mostrarVendas(){
   try{ localStorage.setItem('pn_pitch','1'); }catch(e){}
 }
 if((()=>{try{return localStorage.getItem('pn_pitch')==='1'}catch(e){return false}})()) mostrarVendas();
-if((()=>{try{return localStorage.getItem('pn_down')==='1'}catch(e){return false}})()) mostrarDownsell();
+const downSalvo=(()=>{try{return localStorage.getItem('pn_down')==='1'}catch(e){return false}})(); // aplica quando o vídeo sorteado for conhecido
 // Fontes: debaixo do vídeo enquanto a página de vendas está oculta; debaixo da página de vendas quando ela aparece
 setInterval(()=>{
   const v=videoVturb();
   const vr=variante();
-  document.body.classList.toggle('v2', vr===VARIANTES['6b228ddaf120c24c2038a391']);
+  document.body.classList.toggle('v2', !!(vr&&vr.v2));
+  aplicarPreco(vr);
   if(v && vr && v.currentTime>=vr.pitch) mostrarVendas();
-  if(v && vr && v.currentTime>=vr.down) mostrarDownsell();
+  if(vr && (downSalvo || (v && v.currentTime>=vr.down))) mostrarDownsell();
   const vendas=document.querySelector('.vendas');
   const visivel=vendas && getComputedStyle(vendas).display!=='none';
   const alvoAntes = visivel ? rodape : document.querySelector('main').nextSibling;
